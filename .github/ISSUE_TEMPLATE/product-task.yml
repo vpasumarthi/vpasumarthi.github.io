@@ -1,0 +1,111 @@
+name: Product task
+description: Track a roadmap-backed task for the portfolio website
+title: "[Area] Short task title"
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this for roadmap tasks from ROADMAP.md. Keep the task large enough to be useful, but small enough to complete and review in one session.
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      description: P0 blocks trust/deployment/basic correctness; P1 is career-facing MVP; P2 is polish/automation; P3 is later.
+      options:
+        - P0
+        - P1
+        - P2
+        - P3
+    validations:
+      required: true
+  - type: dropdown
+    id: size
+    attributes:
+      label: Size
+      options:
+        - S
+        - M
+        - L
+        - XL
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - deploy
+        - profile
+        - resume
+        - projects
+        - publications
+        - design
+        - seo
+        - automation
+        - docs
+    validations:
+      required: true
+  - type: dropdown
+    id: compute
+    attributes:
+      label: Compute fit
+      description: Helps decide whether this is a quick manual task or a good agent delegation task.
+      options:
+        - none
+        - light-agent
+        - network-needed
+        - build/test-needed
+        - design-review-needed
+    validations:
+      required: false
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What should be true when this is done?
+      placeholder: "Example: The public site has no HugoBlox starter metadata and clearly identifies Vish's portfolio."
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: Files, pages, commands, or sources to touch. Explicitly name canonical sources for factual content.
+      placeholder: |
+        Files:
+        - config/_default/params.yaml
+        - config/_default/hugo.yaml
+        Sources:
+        - ~/Gits/my-cv/profile.md
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Observable checks for completion.
+      placeholder: |
+        - Template metadata is removed.
+        - Site title/description use source-backed text.
+        - Local build succeeds or blocker is documented.
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies or blockers
+      description: Related issues, source files, credentials, approvals, or uncertain facts.
+      placeholder: "Depends on: current resume build from ~/Gits/my-resume/"
+    validations:
+      required: false
+  - type: textarea
+    id: verification
+    attributes:
+      label: Verification
+      description: Commands, screenshots, links, or review steps used to prove the task is done.
+      placeholder: |
+        - pnpm build
+        - manual review of homepage at localhost
+    validations:
+      required: false
