@@ -1,124 +1,57 @@
-# [The Academic CV That Gets You Hired](https://github.com/HugoBlox/theme-academic-cv)
+# vpasumarthi.github.io
 
-[![Screenshot](.github/preview.webp)](https://hugoblox.com/templates/academic-cv/start/?utm_source=github&utm_medium=readme)
+Source for the personal academic/professional portfolio site of **Viswanath Pasumarthi** — computational catalysis, DFT/AIMD, scientific Python software, and high performance computing.
 
-<h1 align="center">Build an Academic CV and Resumé That Stands Out</h1>
+- **Live site:** https://vpasumarthi.github.io/
+- **Built with:** [Hugo](https://gohugo.io/) + [Hugo Blox](https://hugoblox.com/) (Wowchemy), Academic CV template, Tailwind CSS v4
+- **Hosting:** GitHub Pages (deployed automatically from `main`)
 
-<p align="center">
-  <strong>Your unfair advantage in academia and tech.</strong><br/>
-  Showcase your work, boost your citations, and land your dream job at places like <strong>Meta, Google, and Stanford</strong>.
-</p>
+## Prerequisites
 
-<p align="center">
-  <a href="https://hugoblox.com/templates/academic-cv/start?utm_source=github&utm_medium=readme"><b>🚀 Deploy Your Free CV in 60s</b></a>
-  &nbsp;•&nbsp;
-  <a href="https://hugoblox.com/templates/?open=academic-cv&loading=true&utm_source=github&utm_medium=readme">Live Demo</a>
-  &nbsp;•&nbsp;
-  <a href="https://hugoblox.com/pro?utm_source=github&utm_medium=readme"><b>✨ Upgrade to Pro</b></a>
-</p>
+- **Hugo Extended** (the deploy pins `0.152.2`; any recent extended build works locally)
+- **Node.js 20** and **pnpm** — for the Tailwind CSS pipeline
 
-<p align="center">
-  Trusted by 250,000+ researchers, students, and educators worldwide.
-</p>
-
-<p align="center">
-  <a href="https://discord.gg/z8wNYzb">
-    <img src="https://img.shields.io/discord/722225264733716590?label=Join%20Discord&style=social" alt="Discord">
-  </a>
-  <a href="https://github.com/HugoBlox/theme-academic-cv">
-    <img src="https://img.shields.io/github/stars/HugoBlox/theme-academic-cv?label=Star%20Academic%20CV&style=social" alt="GitHub Stars">
-  </a>
-</p>
-
----
-
-## Your Career Starts Here
-
-The Academic CV template is designed for impact. Whether you're an AI researcher, a recent graduate, or a seasoned professor, this is the last resumé you'll ever need.
-
-- **✍️ Showcase Your Expertise:** Easily write content with Markdown, Jupyter, or RStudio. Display your publications, talks, and projects in a stunning, professional layout.
-- **📈 Boost Your Citations:** Automatic BibTeX import and SEO-optimized pages mean your work gets discovered more easily, increasing your research impact.
-- **💼 Land Your Dream Job:** Create a memorable online presence that impresses recruiters from top tech firms and prestigious universities.
-- **🚀 Launch in Minutes:** No coding required. The Hugo Blox Builder lets you customize everything with drag-and-drop sections.
-
-<p align="center">
-  <a href="https://hugoblox.com/templates/academic-cv/start?utm_source=github&utm_medium=readme">
-    <img src="https://img.shields.io/badge/⚡️%20Get%20Your%20CV%20in%2060s-ff4655?style=for-the-badge" alt="Deploy this template" width="400">
-  </a>
-</p>
-
----
-
-## Level Up with Pro Templates
-
-Ready to take your career to the next level? Our Pro templates offer exclusive designs and features to help you stand out even more.
-
-<!-- <p align="center">
-  <img src="" alt="Free vs Pro templates">
-</p>-->
-
-| Feature              | Academic CV (Free)       | Academic CV Pro & Resumé Pro     |
-| -------------------- | ------------------------ | -------------------------------- |
-| **Design**           | Professional & clean     | **Exclusive premium designs**    |
-| **Layouts**          | Standard resumé sections | **Advanced layouts & timelines** |
-| **Call to Action**   | Simple contact link      | **Prominent CTA buttons**        |
-| **First Impression** | Strong                   | **Unforgettable**                |
-
-<br/>
-<p align="center">
-  <a href="https://hugoblox.com/pro?utm_source=github&utm_medium=readme"><b>💎 Get the Pro Pass</b></a> — Includes all Pro templates for a one-time price.<br/>
-  <a href="https://hugoblox.com/templates/academic-cv-pro/start?utm_source=github&utm_medium=readme">✨ Deploy Academic CV Pro</a>
-  &nbsp;•&nbsp;
-  <a href="https://hugoblox.com/templates/resume-pro/start?utm_source=github&utm_medium=readme">📄 Deploy Resumé Pro</a>
-</p>
-
----
-
-## What Researchers Say
-
-> “Hugo Blox saved me 40+ hours on my lab site. BibTeX integration auto-updates publications — **our citations are up 3×**.”
-> — **Dr. Sarah Yang**, AI Researcher
-
----
-
-## Get Started in Minutes
-
-### Recommended (Fastest)
-
-Deploy your site to GitHub Pages in just 60 seconds with our browser-based starter.
-
-👉 <a href="https://hugoblox.com/templates/academic-cv/start?utm_source=github&utm_medium=readme"><b>Start with the Academic CV Template</b></a>
-
-### Prefer the Command Line?
-
-Use the local quickstart:
+## Local development
 
 ```bash
-# 1. Install Hugo Extended → https://docs.hugoblox.com/getting-started/install-hugo/
-# 2. Clone this starter
-git clone https://github.com/HugoBlox/theme-academic-cv my-site
-cd my-site
+# install the Tailwind/JS toolchain
+pnpm install
 
-# 3. Run locally
-pnpm install && hugo server
+# run the dev server with live reload at http://localhost:1313
+hugo server
 ```
 
-For more guides, visit our documentation at **https://docs.hugoblox.com/**.
+To reproduce the production build locally (clean unused cache + minified output into `public/`):
 
----
+```bash
+hugo --gc --minify
+```
 
-## Join the Community
+## Content layout
 
-Join thousands of creators in our vibrant community to ask questions, share your work, and help us improve.
+- `content/authors/admin/_index.md` — profile, bio, experience, skills, selected publications, awards, education
+- `content/_index.md` — landing page / section composition
+- `config/_default/` — site config (`hugo.yaml`, `params.yaml`, `menus.yaml`, `languages.yaml`, `module.yaml`)
+- `static/` — uploads (e.g. `uploads/Resume.pdf`) and media assets
+- `assets/css/custom.css` — site-specific style overrides
 
-- 💬 <a href="https://discord.gg/z8wNYzb">Discord</a>
-- 📚 <a href="https://docs.hugoblox.com/?utm_source=github&utm_medium=readme">Docs & Guides</a>
-- 🐦 <a href="https://x.com/BuildLore">X / Twitter</a>
-- ⭐ <a href="https://github.com/HugoBlox/hugo-blox-builder">Star on GitHub</a>
+> Career facts (bio, dates, roles, publications, awards) are kept in sync with the canonical CV in the separate `my-cv` repo (`profile.md`). Do not fabricate facts here — pull from that source. See `ROADMAP.md` for the product view and task inventory.
 
----
+## Deployment
 
-MIT © 2016-Present [George Cushen](https://georgecushen.com)
+Pushing to `main` triggers `.github/workflows/deploy.yml`, which:
 
-<!--START_SECTION:news-->
-<!--END_SECTION:news-->
+1. Installs the toolchain (pnpm + Hugo Extended),
+2. Builds with `hugo --minify`, passing the GitHub Pages base URL at build time
+   (`--baseURL "${{ steps.pages.outputs.base_url }}/"`, which overrides the placeholder
+   `baseURL` in `config/_default/hugo.yaml`),
+3. Uploads `public/` and deploys it to the `github-pages` environment.
+
+The workflow can also be run manually from the **Actions** tab (`workflow_dispatch`).
+
+`.github/workflows/import-publications.yml` is an optional helper: pushing a `publications.bib`
+file opens a PR that converts BibTeX entries into `content/publication/` pages.
+
+## License
+
+Site content © Viswanath Pasumarthi. Theme and template code are MIT-licensed (see `LICENSE.md`).
