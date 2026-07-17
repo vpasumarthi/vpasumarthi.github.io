@@ -140,8 +140,11 @@ I am a computational scientist and postdoctoral research associate working at th
 
 ## 💻 Software & Tools {#software}
 
-- **[PyCD](https://github.com/vpasumarthi/PyCD)** - Python package for multi-scale, multi-physics kinetic Monte Carlo simulations of charge dynamics in photoelectrocatalytic systems.
-- **[CatEnergy](https://github.com/SUNCAT-Center/CatHub/tree/master/cathub/cat_energy)** - Open-source Python tool automating free energy computations in catalysis, integrated with Catalysis-Hub for data retrieval and reproducible workflows.
+- **[PyCD](https://github.com/vpasumarthi/PyCD)** - First-principles kinetic Monte Carlo framework in Python for charge-carrier dynamics in crystalline materials. Sole author. Implements Ewald-summation lattice electrostatics and an extensible engine spanning bulk, gradient-doped, and nanoparticle geometries, built to MolSSI best practices (unit tests, CI/CD, packaging, documentation).
+- **[Catalysis-Hub dataset + tutorial](https://www.catalysis-hub.org/publications/PasumarthiFacetDependence2023)** - Publicly archived dataset of 1,296 reaction energies from a high-throughput VASP DFT screening pipeline I designed at SLAC/SUNCAT, with a documented schema and a Python tutorial for retrieval and analysis.
+- **[CatEnergy](https://github.com/SUNCAT-Center/CatHub/tree/master/cathub/cat_energy)** - Object-oriented Python toolkit automating free-energy corrections for catalytic reaction networks, integrated with Catalysis-Hub and adopted as the group standard within SUNCAT.
+- **[aimd-tutorial](https://vpasumarthi.github.io/aimd-tutorial/)** - Open-source Jupyter Book teaching hands-on *ab initio* molecular dynamics: self-contained notebooks with runnable Colab exercises, HPC job templates, and trajectory visualization, auto-published via CI.
+- **[atomix](https://github.com/vpasumarthi/atomix)** - Early-stage personal toolkit I am building to explore a natural-language interface to atomistic workflows and foundation machine-learned interatomic potentials (MACE, UMA).
 
 ## 📝 Publications {#publications}
 
