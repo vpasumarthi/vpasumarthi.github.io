@@ -1,0 +1,139 @@
+# Content of the homepage (layouts/home.html). Edit this file to change the page.
+# Images live in static/home/.
+
+name: Viswanath Pasumarthi
+description: Computational scientist working on catalysis, electrochemistry and materials, with density functional theory, ab initio molecular dynamics and open source Python software.
+photo: /home/photo.jpg
+
+bio:
+  - I am a computational scientist working at the intersection of chemistry, catalysis, and materials science. I use *ab initio* molecular dynamics, density functional theory, and multiscale modeling to understand surface reactions that matter for energy conversion and electrocatalysis.
+  - My work also includes building open source scientific software and automated workflows in Python that run on high performance computers. I previously worked with the SUNCAT Center at SLAC and at Purdue University.
+
+profiles:
+  - icon: email
+    label: Email
+    url: mailto:v.pasumarthi12@gmail.com
+  - icon: github
+    label: GitHub
+    url: https://github.com/vpasumarthi
+  - icon: scholar
+    label: Google Scholar
+    url: https://scholar.google.com/citations?user=-dJHTLsAAAAJ
+  - icon: linkedin
+    label: LinkedIn
+    url: https://www.linkedin.com/in/vpasumarthi/
+  - icon: orcid
+    label: ORCID
+    url: https://orcid.org/0000-0001-8104-4918
+  - icon: x
+    label: X
+    url: https://x.com/ChemicalVish
+
+# Dated updates. The section is hidden while this list is empty.
+# Example entry:
+#   - when: December 2026
+#     text: Released [CatEnergy](/projects/catenergy/) as a standalone open source package.
+recent: []
+
+research:
+  lede: Selected studies, each with its key figure.
+  items:
+    - question: Which copper facets turn CO into multi-carbon products?
+      image: /home/cu-facets.png
+      alt: Polycrystalline copper and a multifaceted copper nanoparticle, with C2+ selectivity versus applied potential
+      url: https://doi.org/10.1021/acs.jpcc.4c07279
+      summary: Potential-dependent DFT and microkinetic modeling across five copper facets show that Cu(111) is highly active but favors single-carbon products, while (100), (310) and (511) favor C<sub>2+</sub> products. Cu(211) is active without C<sub>2+</sub> selectivity. The predictions agree with experimental data.
+      cite: "*J. Phys. Chem. C* 2025"
+      credit: Graphic reprinted with permission from J. Phys. Chem. C 2025, 129, 3498. Copyright 2025 American Chemical Society.
+    - question: Do different solvation models agree on CO reduction?
+      image: /home/double-layer.png
+      alt: CO adsorbed at the electrode and electrolyte interface, with a map of CO reduction versus hydrogen evolution selectivity
+      url: https://doi.org/10.1021/acs.jpcc.3c02953
+      summary: A framework that adds applied potential and the electrical double layer to CO reduction energetics, used to compare fully explicit, implicit and hybrid solvation models on one electrode scale. The models agree well for the intermediates that lead to C<sub>1</sub> and C<sub>2</sub> products. A collaboration with Lawrence Livermore National Laboratory.
+      cite: "*J. Phys. Chem. C* 2023"
+      credit: Graphic reprinted with permission from J. Phys. Chem. C 2023, 127, 16850. Copyright 2023 American Chemical Society.
+    - question: How do W and Mo dopants change charge transport in BiVO<sub>4</sub>?
+      image: /home/bivo4-doping.png
+      alt: Electron hopping paths through W and Mo doped BiVO4, with site probabilities and an energy barrier
+      url: https://doi.org/10.1039/c8ta09899a
+      summary: Kinetic Monte Carlo simulations built on first-principles hopping rates show that, at the doping levels used in experiments, W and Mo leave electron transport largely unchanged. Their main effect is more electron carriers, and so higher conductivity.
+      cite: "*J. Mater. Chem. A* 2019 · cover feature"
+      credit: Graphic reproduced from J. Mater. Chem. A 2019, 7, 3054 with permission from the Royal Society of Chemistry.
+
+software:
+  lede: Open source tools, tutorials and data.
+  featured:
+    - name: CatEnergy
+      url: /projects/catenergy/
+      images:
+        - src: /home/catenergy.png
+          alt: "CatEnergy workflow: inputs, the three CatEnergy blocks, CatMAP and outputs"
+      tags: Python package · free energies · CatMAP
+      summary: Turns DFT energies for a catalytic reaction network into free energies at a chosen temperature, pH and electrode potential, and writes them as input files for CatMAP microkinetic models. I wrote it at the SUNCAT Center, and it now runs as a standalone package.
+      buttons:
+        - label: GitHub
+          url: https://github.com/vpasumarthi/catenergy
+        - label: Tutorial
+          url: https://github.com/vpasumarthi/catenergy/tree/main/tutorials/mkm_input_files_generation
+    - name: AIMD tutorial
+      url: https://vpasumarthi.github.io/aimd-tutorial/
+      images:
+        - src: /home/aimd-workflow.svg
+          alt: Tutorial routes from setup sketches to analysis
+        - src: /home/aimd-pt-water.png
+          alt: Water density above a Pt surface from a published trajectory
+      credit: Right panel replotted from Yong-Bin Zhuang's [ElectroFace dataset](https://doi.org/10.12463/AI4EC/8NPZZC), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+      tags: Jupyter Book · teaching · VASP and Python
+      summary: Three executable notebooks take researchers new to *ab initio* molecular dynamics from VASP setup to trajectory analysis, with the source and limits of each dataset stated.
+      buttons:
+        - label: Read the tutorial
+          url: https://vpasumarthi.github.io/aimd-tutorial/
+        - label: GitHub
+          url: https://github.com/vpasumarthi/aimd-tutorial
+  more:
+    - name: PyCD
+      url: https://github.com/vpasumarthi/PyCD
+      tags: Python package · kinetic Monte Carlo
+      summary: First-principles kinetic Monte Carlo framework for charge-carrier dynamics in crystalline materials.
+    - name: Catalysis-Hub dataset
+      url: https://www.catalysis-hub.org/publications/PasumarthiFacetDependence2023
+      tags: Open data · DFT
+      summary: 1,296 public reaction energies from a high-throughput DFT screening pipeline, with Python tutorials.
+
+publications:
+  scholar: https://scholar.google.com/citations?user=-dJHTLsAAAAJ
+  items:
+    - title: Facet-dependent catalytic selectivity for electrochemical reduction of CO on copper
+      authors: V. Pasumarthi, M. Bajdich, F. Abild-Pedersen
+      venue: "*J. Phys. Chem. C* 2025"
+      doi: https://doi.org/10.1021/acs.jpcc.4c07279
+    - title: A comparative study of electrical double layer effects for CO reduction reaction kinetics
+      authors: V. Pasumarthi, et al.
+      venue: "*J. Phys. Chem. C* 2023"
+      doi: https://doi.org/10.1021/acs.jpcc.3c02953
+    - title: "Charge carrier transport dynamics in W/Mo-doped BiVO<sub>4</sub>: first principles-based mesoscale characterization"
+      authors: V. Pasumarthi, T. Liu, M. Dupuis, C. Li
+      venue: "*J. Mater. Chem. A* 2019"
+      doi: https://doi.org/10.1039/c8ta09899a
+    - title: Bimodal hole transport in bulk BiVO<sub>4</sub> from computation
+      authors: T. Liu, V. Pasumarthi, et al.
+      venue: "*J. Mater. Chem. A* 2018"
+      doi: https://doi.org/10.1039/C7TA10170H
+    - title: Formic acid powered reusable autonomous ferrobots for efficient hydrogen generation under ambient conditions
+      authors: A. K. Singh, S. Rarotra, V. Pasumarthi, et al.
+      venue: "*J. Mater. Chem. A* 2018"
+      doi: https://doi.org/10.1039/C8TA02205D
+
+education:
+  - degree: Ph.D., Chemical Engineering
+    school: University at Buffalo, The State University of New York
+  - degree: M.Tech, Chemical Engineering
+    school: Indian Institute of Technology Guwahati
+  - degree: B.Tech, Chemical Engineering
+    school: National Institute of Technology Calicut
+
+honors:
+  - name: ACS CATL Travel Award
+    from: Division of Catalysis Science and Technology
+  - name: Gandhian Young Technological Innovation Award
+    from: SRISTI
