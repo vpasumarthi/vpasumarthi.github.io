@@ -49,10 +49,10 @@
 
   <h2 id="research">Research</h2>
   {{- range $d.research.items }}
-  <article class="study">
-    <a class="fig" href="{{ .url }}"><img src="{{ .image | relURL }}" alt="{{ .alt }}" loading="lazy"></a>
+  <article class="study card">
+    <div class="fig"><img src="{{ .image | relURL }}" alt="{{ .alt }}" loading="lazy"></div>
     <div>
-      <h3><a href="{{ .url }}">{{ .question | markdownify }}</a></h3>
+      <h3><a class="stretched" href="{{ .url }}">{{ .question | markdownify }}</a></h3>
       <p>{{ .summary | markdownify }}</p>
       <p class="cite">{{ .cite | markdownify }}</p>
       {{- with .credit }}<p class="credit">{{ . | markdownify }}</p>{{ end }}
@@ -62,8 +62,8 @@
 
   <h2 id="software">Software</h2>
   {{- range $d.software.featured }}
-  <article class="project">
-    <a class="fig" href="{{ .url | relURL }}">
+  <article class="project card">
+    <div class="fig">
       {{- if gt (len .images) 1 }}
       <div class="pair">
         {{- range .images }}<img src="{{ .src | relURL }}" alt="{{ .alt }}" loading="lazy">{{ end }}
@@ -71,9 +71,9 @@
       {{- else }}
       {{- range .images }}<img src="{{ .src | relURL }}" alt="{{ .alt }}" loading="lazy">{{ end }}
       {{- end }}
-    </a>
+    </div>
     <div class="body">
-      <h3><a href="{{ .url | relURL }}">{{ .name }}</a></h3>
+      <h3><a class="stretched" href="{{ .url | relURL }}">{{ .name }}</a></h3>
       <p>{{ .summary | markdownify }}</p>
       <div class="buttons">
         {{- range .buttons }}<a class="btn" href="{{ .url }}">{{ .label }}</a>{{ end }}
@@ -84,8 +84,8 @@
   {{- end }}
   <div class="tools">
     {{- range $d.software.more }}
-    <div class="tool">
-      <h3><a href="{{ .url }}">{{ .name }}</a></h3>
+    <div class="tool card">
+      <h3><a class="stretched" href="{{ .url }}">{{ .name }}</a></h3>
       <p>{{ .summary | markdownify }}</p>
     </div>
     {{- end }}
@@ -97,7 +97,7 @@
   </div>
   <ul class="compact">
     {{- range $d.publications.items }}
-    <li><span class="t">{{ .title | markdownify }}</span><br><span class="meta">{{ .authors }} · {{ .venue | markdownify }} · <a href="{{ .doi }}">DOI</a></span></li>
+    <li><a class="t" href="{{ .doi }}">{{ .title | markdownify }}</a><br><span class="meta">{{ .authors }} · {{ .venue | markdownify }}</span></li>
     {{- end }}
   </ul>
 
