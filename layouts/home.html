@@ -17,120 +17,14 @@
 <meta property="og:description" content="{{ $d.description }}">
 <meta property="og:url" content="{{ .Permalink }}">
 <meta property="og:image" content="{{ absURL $d.photo }}">
-<style>
-  :root {
-    --text: #18202a;
-    --muted: #586170;
-    --faint: #8b93a0;
-    --rule: #e6e8eb;
-    --card: #fbfbfa;
-    --accent: #1f3a68;
-    --accent-soft: #e7ecf5;
-    --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-    --serif: "Source Serif 4", "Source Serif Pro", Charter, Georgia, serif;
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
-  body { margin: 0; background: #fff; color: var(--text); font-family: var(--sans); font-size: 16.5px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
-  a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; text-underline-offset: 3px; }
-  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-
-  header { position: sticky; top: 0; background: rgba(255,255,255,0.94); backdrop-filter: blur(6px); border-bottom: 1px solid var(--rule); z-index: 5; }
-  .bar { max-width: 880px; margin: 0 auto; padding: 16px 28px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-  .home { font-family: var(--serif); font-size: 22px; font-weight: 600; color: var(--text); letter-spacing: -0.01em; }
-  .home:hover { text-decoration: none; color: var(--accent); }
-  nav a { font-size: 14px; color: var(--muted); margin-left: 24px; }
-  nav a:hover { color: var(--accent); text-decoration: none; }
-
-  main { max-width: 880px; margin: 0 auto; padding: 48px 28px 72px; }
-
-  .intro { display: grid; grid-template-columns: 1fr 168px; gap: 48px; align-items: center; }
-  .intro p { margin: 0 0 12px; color: #2b3440; }
-  .intro .photo { width: 168px; height: 168px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 6px var(--accent-soft); }
-  .icons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
-  .icon { width: 38px; height: 38px; border: 1px solid var(--rule); border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; color: var(--muted); transition: color .15s, border-color .15s, background .15s; }
-  .icon svg { width: 18px; height: 18px; }
-  .icon:hover { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); text-decoration: none; }
-
-  h2 { font-size: 22px; font-weight: 650; margin: 64px 0 8px; display: flex; align-items: center; gap: 12px; letter-spacing: -0.01em; }
-  h2::before { content: ""; width: 4px; height: 22px; border-radius: 2px; background: var(--accent); }
-  .lede { color: var(--muted); margin: 0 0 22px; }
-  ul { padding-left: 0; list-style: none; margin: 0; }
-  p { margin: 0 0 10px; }
-
-  .timeline li { position: relative; padding: 0 0 14px 26px; }
-  .timeline li::before { content: ""; position: absolute; left: 4px; top: 9px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
-  .timeline .when { font-size: 13px; font-weight: 600; color: var(--faint); display: block; }
-
-  .study { display: grid; grid-template-columns: 300px 1fr; gap: 26px; align-items: center; padding: 22px 0; border-top: 1px solid var(--rule); }
-  .study:first-of-type { border-top: 0; padding-top: 6px; }
-  .study .fig { display: block; background: #fff; border: 1px solid var(--rule); border-radius: 10px; padding: 10px; }
-  .study .fig img { display: block; width: 100%; height: auto; }
-  .study h3 { font-size: 18px; font-weight: 650; line-height: 1.35; margin: 0 0 8px; }
-  .study h3 a { color: var(--text); }
-  .study h3 a:hover, .study:has(a.fig:hover) h3 a { color: var(--accent); text-decoration: none; }
-  .study .cite { font-size: 14px; color: var(--faint); margin: 0; }
-  .credit { font-size: 12px; color: var(--faint); margin: 4px 0 0; line-height: 1.5; }
-  .credit a { color: var(--faint); text-decoration: underline; }
-
-  .project { border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; margin: 0 0 24px; background: #fff; }
-  .project .fig { display: block; background: var(--card); border-bottom: 1px solid var(--rule); padding: 22px; }
-  .project .fig img { display: block; width: 100%; height: auto; }
-  .project .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: center; }
-  .project .body { padding: 20px 24px 22px; }
-  .project h3 { font-size: 19px; font-weight: 650; margin: 0 0 2px; }
-  .project h3 a { color: var(--text); }
-  .project h3 a:hover, .project:has(a.fig:hover) h3 a { color: var(--accent); text-decoration: none; }
-  .tags { font-size: 13px; color: var(--faint); margin: 0 0 10px; }
-  .project .body > p { margin: 0 0 12px; }
-  .buttons { display: flex; flex-wrap: wrap; gap: 8px; }
-  .btn { font-size: 13.5px; font-weight: 600; padding: 6px 14px; border-radius: 8px; border: 1px solid var(--rule); color: var(--text); }
-  .btn:hover { text-decoration: none; border-color: var(--accent); color: var(--accent); }
-
-  .tools { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  .tool { border: 1px solid var(--rule); border-radius: 12px; padding: 18px 20px; }
-  .tool h3 { font-size: 17px; font-weight: 650; margin: 0 0 2px; }
-  .tool h3 a { color: var(--text); }
-  .tool h3 a:hover { color: var(--accent); text-decoration: none; }
-  .tool .tags { margin-bottom: 8px; }
-  .tool p { margin: 0; font-size: 15.5px; }
-
-  .compact li { padding: 12px 0; border-top: 1px solid var(--rule); }
-  .compact li:first-child { border-top: 0; padding-top: 4px; }
-  .compact .t { font-weight: 600; }
-  .meta { color: var(--muted); font-size: 15px; }
-
-  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
-  .two h2 { margin-bottom: 18px; }
-
-  footer { max-width: 880px; margin: 0 auto; padding: 24px 28px 40px; border-top: 1px solid var(--rule); font-size: 13px; color: var(--faint); }
-  @media (max-width: 720px) {
-    .intro, .two, .project .pair, .study, .tools { grid-template-columns: 1fr; }
-    .intro .photo { width: 112px; height: 112px; order: -1; }
-    .bar { padding: 12px 18px; flex-direction: column; align-items: flex-start; gap: 4px; }
-    .home { font-size: 20px; }
-    nav a { margin: 0 14px 0 0; font-size: 13.5px; }
-    main { padding: 32px 18px 56px; }
-  }
-</style>
+{{ partial "site-style.html" . }}
 </head>
 <body>
-<header>
-  <div class="bar">
-    <a class="home" href="{{ "/" | relURL }}">{{ $d.name }}</a>
-    <nav>
-      <a href="#research">Research</a>
-      <a href="#software">Software</a>
-      <a href="#publications">Publications</a>
-      <a href="#background">Background</a>
-    </nav>
-  </div>
-</header>
+{{ partial "site-header.html" . }}
 
 <main>
   <h1 class="sr-only">{{ $d.name }}</h1>
-  <section class="intro">
+  <section class="intro band">
     <div>
       {{- range $d.bio }}
       <p>{{ . | markdownify }}</p>
@@ -154,7 +48,6 @@
   {{- end }}
 
   <h2 id="research">Research</h2>
-  <p class="lede">{{ $d.research.lede }}</p>
   {{- range $d.research.items }}
   <article class="study">
     <a class="fig" href="{{ .url }}"><img src="{{ .image | relURL }}" alt="{{ .alt }}" loading="lazy"></a>
@@ -168,7 +61,6 @@
   {{- end }}
 
   <h2 id="software">Software</h2>
-  <p class="lede">{{ $d.software.lede }}</p>
   {{- range $d.software.featured }}
   <article class="project">
     <a class="fig" href="{{ .url | relURL }}">
@@ -182,7 +74,6 @@
     </a>
     <div class="body">
       <h3><a href="{{ .url | relURL }}">{{ .name }}</a></h3>
-      <p class="tags">{{ .tags }}</p>
       <p>{{ .summary | markdownify }}</p>
       <div class="buttons">
         {{- range .buttons }}<a class="btn" href="{{ .url }}">{{ .label }}</a>{{ end }}
@@ -195,14 +86,15 @@
     {{- range $d.software.more }}
     <div class="tool">
       <h3><a href="{{ .url }}">{{ .name }}</a></h3>
-      <p class="tags">{{ .tags }}</p>
       <p>{{ .summary | markdownify }}</p>
     </div>
     {{- end }}
   </div>
 
-  <h2 id="publications">Publications</h2>
-  <p class="lede">Full list on <a href="{{ $d.publications.scholar }}">Google Scholar</a>.</p>
+  <div class="section-head">
+    <h2 id="publications">Publications</h2>
+    <a class="btn" href="{{ $d.publications.scholar }}">Google Scholar</a>
+  </div>
   <ul class="compact">
     {{- range $d.publications.items }}
     <li><span class="t">{{ .title | markdownify }}</span><br><span class="meta">{{ .authors }} · {{ .venue | markdownify }} · <a href="{{ .doi }}">DOI</a></span></li>

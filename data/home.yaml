@@ -36,7 +36,6 @@ profiles:
 recent: []
 
 research:
-  lede: Selected studies, each with its key figure.
   items:
     - question: Which copper facets turn CO into multi-carbon products?
       image: /home/cu-facets.png
@@ -61,14 +60,12 @@ research:
       credit: Graphic reproduced from J. Mater. Chem. A 2019, 7, 3054 with permission from the Royal Society of Chemistry.
 
 software:
-  lede: Open source tools, tutorials and data.
   featured:
     - name: CatEnergy
       url: /projects/catenergy/
       images:
         - src: /home/catenergy.png
           alt: "CatEnergy workflow: inputs, the three CatEnergy blocks, CatMAP and outputs"
-      tags: Python package · free energies · CatMAP
       summary: Turns DFT energies for a catalytic reaction network into free energies at a chosen temperature, pH and electrode potential, and writes them as input files for CatMAP microkinetic models. I wrote it at the SUNCAT Center, and it now runs as a standalone package.
       buttons:
         - label: GitHub
@@ -83,7 +80,6 @@ software:
         - src: /home/aimd-pt-water.png
           alt: Water density above a Pt surface from a published trajectory
       credit: Right panel replotted from Yong-Bin Zhuang's [ElectroFace dataset](https://doi.org/10.12463/AI4EC/8NPZZC), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-      tags: Jupyter Book · teaching · VASP and Python
       summary: Three executable notebooks take researchers new to *ab initio* molecular dynamics from VASP setup to trajectory analysis, with the source and limits of each dataset stated.
       buttons:
         - label: Read the tutorial
@@ -93,11 +89,9 @@ software:
   more:
     - name: PyCD
       url: https://github.com/vpasumarthi/PyCD
-      tags: Python package · kinetic Monte Carlo
       summary: First-principles kinetic Monte Carlo framework for charge-carrier dynamics in crystalline materials.
     - name: Catalysis-Hub dataset
       url: https://www.catalysis-hub.org/publications/PasumarthiFacetDependence2023
-      tags: Open data · DFT
       summary: 1,296 public reaction energies from a high-throughput DFT screening pipeline, with Python tutorials.
 
 publications:
