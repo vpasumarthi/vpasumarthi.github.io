@@ -92,15 +92,13 @@
     {{- end }}
   </div>
 
-  <div class="section-head">
-    <h2 id="publications">Publications</h2>
-    <a class="btn" href="{{ $d.publications.scholar }}">Google Scholar</a>
-  </div>
+  <h2 id="publications">Selected Publications</h2>
   <ul class="compact">
     {{- range $d.publications.items }}
     <li><a class="t" href="{{ .doi }}">{{ .title | markdownify }}</a><br><span class="meta">{{ .authors }} · {{ .venue | markdownify }}</span></li>
     {{- end }}
   </ul>
+  <p class="more">See <a href="{{ $d.publications.scholar }}">Google Scholar</a> for the full list of publications.</p>
 
   <div class="two" id="background">
     <div>
