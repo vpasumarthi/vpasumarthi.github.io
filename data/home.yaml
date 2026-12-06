@@ -79,6 +79,7 @@ software:
           alt: Tutorial routes from setup sketches to analysis
         - src: /home/aimd-pt-water.png
           alt: Water density above a Pt surface from a published trajectory
+          credit: Replotted from Yong-Bin Zhuang's ElectroFace dataset (https://doi.org/10.12463/AI4EC/8NPZZC), under CC BY 4.0.
       credit: Right panel replotted from Yong-Bin Zhuang's [ElectroFace dataset](https://doi.org/10.12463/AI4EC/8NPZZC), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
       summary: Three executable notebooks take researchers new to *ab initio* molecular dynamics from VASP setup to trajectory analysis, with the source and limits of each dataset stated.
       buttons:

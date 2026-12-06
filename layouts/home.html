@@ -50,7 +50,7 @@
   <h2 id="research">Research</h2>
   {{- range $d.research.items }}
   <article class="study card">
-    <div class="fig"><img src="{{ .image | relURL }}" alt="{{ .alt }}" loading="lazy"></div>
+    <div class="fig"><a class="zoom" href="{{ .image | relURL }}" title="Enlarge figure" data-title="{{ .question | plainify }}" data-credit="{{ .credit }}" data-link="{{ .url }}" data-link-label="Read the paper"><img src="{{ .image | relURL }}" alt="{{ .alt }}" loading="lazy"></a></div>
     <div>
       <h3><a class="stretched" href="{{ .url }}">{{ .question | markdownify }}</a></h3>
       <p>{{ .summary | markdownify }}</p>
@@ -62,14 +62,15 @@
 
   <h2 id="software">Software</h2>
   {{- range $d.software.featured }}
+  {{- $p := . }}
   <article class="project card">
     <div class="fig">
       {{- if gt (len .images) 1 }}
       <div class="pair">
-        {{- range .images }}<img src="{{ .src | relURL }}" alt="{{ .alt }}" loading="lazy">{{ end }}
+        {{- range .images }}<a class="zoom" href="{{ .src | relURL }}" title="Enlarge figure" data-title="{{ $p.name }}: {{ .alt }}" data-credit="{{ with .credit }}{{ . }}{{ end }}" data-link="{{ $p.url | relURL }}" data-link-label="Open {{ $p.name }}"><img src="{{ .src | relURL }}" alt="{{ .alt }}" loading="lazy"></a>{{ end }}
       </div>
       {{- else }}
-      {{- range .images }}<img src="{{ .src | relURL }}" alt="{{ .alt }}" loading="lazy">{{ end }}
+      {{- range .images }}<a class="zoom" href="{{ .src | relURL }}" title="Enlarge figure" data-title="{{ $p.name }}: {{ .alt }}" data-credit="{{ with .credit }}{{ . }}{{ end }}" data-link="{{ $p.url | relURL }}" data-link-label="Open {{ $p.name }}"><img src="{{ .src | relURL }}" alt="{{ .alt }}" loading="lazy"></a>{{ end }}
       {{- end }}
     </div>
     <div class="body">
@@ -122,5 +123,42 @@
 </main>
 
 <footer>© {{ now.Year }} {{ $d.name }}</footer>
+
+<dialog class="lightbox" aria-label="Enlarged figure">
+  <button class="lb-close" type="button" aria-label="Close">×</button>
+  <img alt="">
+  <div class="lb-caption">
+    <p class="lb-title"></p>
+    <p class="lb-credit"></p>
+    <a class="lb-link btn" href="#"></a>
+  </div>
+</dialog>
+<script>
+  // Clicking a figure opens it enlarged; the link still works for "open in new tab" and right-click.
+  (function () {
+    const box = document.querySelector('.lightbox');
+    const img = box.querySelector('img');
+    const title = box.querySelector('.lb-title');
+    const credit = box.querySelector('.lb-credit');
+    const link = box.querySelector('.lb-link');
+    document.querySelectorAll('a.zoom').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+        e.preventDefault();
+        const inner = a.querySelector('img');
+        img.src = a.getAttribute('href');
+        img.alt = inner ? inner.alt : '';
+        title.textContent = a.dataset.title || '';
+        credit.textContent = a.dataset.credit || '';
+        credit.hidden = !a.dataset.credit;
+        link.href = a.dataset.link;
+        link.textContent = a.dataset.linkLabel;
+        box.showModal();
+      });
+    });
+    box.querySelector('.lb-close').addEventListener('click', function () { box.close(); });
+    box.addEventListener('click', function (e) { if (e.target === box) box.close(); });
+  })();
+</script>
 </body>
 </html>
