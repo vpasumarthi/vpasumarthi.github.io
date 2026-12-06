@@ -29,13 +29,15 @@
       {{- range $d.bio }}
       <p>{{ . | markdownify }}</p>
       {{- end }}
+    </div>
+    <div class="side">
+      <img class="photo" src="{{ $d.photo | relURL }}" alt="{{ $d.name }}">
       <div class="icons">
         {{- range $d.profiles }}
         <a class="icon" href="{{ .url }}" title="{{ .label }}" aria-label="{{ .label }}"{{ if not (hasPrefix .url "mailto:") }} rel="me"{{ end }}>{{ partial "home-icon.html" .icon }}</a>
         {{- end }}
       </div>
     </div>
-    <img class="photo" src="{{ $d.photo | relURL }}" alt="{{ $d.name }}">
   </section>
 
   {{- with $d.recent }}

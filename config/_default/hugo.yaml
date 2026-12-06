@@ -41,6 +41,15 @@ imaging:
   anchor: smart
   hint: picture
 timeout: 600000
+# The theme's tag, publication-type and author listing pages are not built.
+disableKinds: [taxonomy, term]
+# The theme's list page for projects is not built; the homepage Software section links each project.
+cascade:
+  - target:
+      kind: section
+      path: /projects
+    build:
+      render: never
 taxonomies:
   author: authors
   tag: tags

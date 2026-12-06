@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found · {{ site.Data.home.name }}</title>
+<meta name="robots" content="noindex">
+{{ partial "site-style.html" . }}
+</head>
+<body>
+{{ partial "site-header.html" . }}
+<main class="page">
+  <div class="page-head band">
+    <h1>Page not found</h1>
+  </div>
+  <div class="prose">
+    <p>This page does not exist. <a href="{{ "/" | relURL }}">Go to the homepage</a>.</p>
+  </div>
+</main>
+</body>
+</html>
