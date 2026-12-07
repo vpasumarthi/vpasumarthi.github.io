@@ -76,7 +76,7 @@ software:
         - label: GitHub
           url: https://github.com/vpasumarthi/catenergy
         - label: Tutorial
-          url: https://github.com/vpasumarthi/catenergy/tree/main/tutorials/mkm_input_files_generation
+          url: https://github.com/vpasumarthi/catenergy/tree/master/tutorials/mkm_input_files_generation
     - name: AIMD tutorial
       url: https://vpasumarthi.github.io/aimd-tutorial/
       images:
