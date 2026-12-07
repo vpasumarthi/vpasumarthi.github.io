@@ -73,6 +73,14 @@ research:
         - "In bismuth vanadate (BiVO<sub>4</sub>), a photoanode material for solar water splitting, holes move by hopping between oxygen sites. First-principles calculations and kinetic Monte Carlo simulations revealed two kinds of motion. Fast hops, with barriers as low as 0.17 eV, mostly redistribute holes among nearby sites. Long-range transport depends on slower hops between VO<sub>4</sub> tetrahedra through O–Bi–O bridges, with barriers of about 0.37 eV or higher."
         - "The faster local hops therefore do not translate into equally fast transport through the crystal. The calculated hole mobility was only about ten times the electron mobility, despite the much lower barriers for the fastest hole hops. The result identifies a specific target for improving transport: the slower hops that connect neighboring tetrahedra."
       cite: "*J. Mater. Chem. A* 2018"
+    - question: Can molecular simulation predict cesium extraction into an ionic liquid?
+      image: /home/cesium-extraction.png
+      alt: "Two molecular dynamics snapshots: at 0 ns cesium, crown ethers and water are mixed through the box; at 40 ns water has moved to the sides with the cesium, and the crown ethers sit in the ionic liquid in the middle"
+      url: https://doi.org/10.1007/s10967-016-5050-8
+      summary:
+        - "Recovering cesium-137 from high-level nuclear waste makes the waste safer to manage and gives a gamma source for irradiators. We used classical molecular dynamics to follow cesium transfer from water into the ionic liquid [BMIM][Tf<sub>2</sub>N] with two crown ether extractants, DB18C6 and DB21C7. The simulated cesium distribution coefficients, 0.2 and 0.5, agreed closely with the 0.218 and 0.326 measured in solvent extraction experiments, so simulation can help screen solvents before experiments."
+        - "The trajectories also showed what limits extraction. DB18C6 bound cesium at 12 ns, before the two liquids had fully separated, but the complex later drifted into the water, where strong electrostatic interactions with water broke it apart. Scaling down the partial charges of water prevented this decomplexation, pointing to water's electrostatics as the barrier to keeping cesium bound."
+      cite: "*J. Radioanal. Nucl. Chem.* 2017"
 
 software:
   featured:
@@ -150,6 +158,10 @@ publications:
       authors: A. K. Singh, S. Rarotra, V. Pasumarthi, et al.
       venue: "*J. Mater. Chem. A* 2018"
       doi: https://doi.org/10.1039/C8TA02205D
+    - title: "Interfacial insights on the dibenzo-based crown ether assisted cesium extraction in [BMIM][Tf<sub>2</sub>N]–water binary system"
+      authors: R. Biswas, V. Pasumarthi, T. Banerjee, P. Ghosh, S. M. Ali, J. M. Joshi
+      venue: "*J. Radioanal. Nucl. Chem.* 2017"
+      doi: https://doi.org/10.1007/s10967-016-5050-8
 
 education:
   - degree: Ph.D., Chemical Engineering
