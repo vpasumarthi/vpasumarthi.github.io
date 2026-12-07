@@ -7,7 +7,7 @@ description: Computational scientist working on catalysis, electrochemistry and 
 photo: /home/photo.jpg
 
 bio:
-  - I am a computational scientist working at the intersection of chemistry, catalysis, and materials science. I use *ab initio* molecular dynamics, density functional theory, and multiscale modeling to understand surface reactions that matter for energy conversion and electrocatalysis.
+  - I am a computational scientist working at the intersection of chemistry, catalysis, and materials science. I use *ab initio* molecular dynamics, density functional theory, machine-learned interatomic potentials, and multiscale modeling to understand surface reactions that matter for energy conversion and electrocatalysis.
   - My work also includes building open source scientific software and automated workflows in Python that run on high performance computers. I previously worked with the SUNCAT Center at SLAC and at Purdue University.
 
 profiles:
