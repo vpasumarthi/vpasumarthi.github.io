@@ -52,7 +52,7 @@
   .timeline li::before { content: ""; position: absolute; left: 4px; top: 9px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
   .timeline .when { font-size: 13px; font-weight: 600; color: var(--faint); display: block; }
 
-  .study { display: grid; grid-template-columns: 300px 1fr; gap: 26px; align-items: center; padding: 20px 18px; margin: 0 -18px 10px; border: 1px solid transparent; border-radius: 14px; }
+  .study { display: grid; grid-template-columns: 300px 1fr; gap: 26px; align-items: start; padding: 20px 18px; margin: 0 -18px 10px; border: 1px solid transparent; border-radius: 14px; }
   .study .fig { display: block; background: #fff; border: 1px solid var(--rule); border-radius: 10px; padding: 10px; }
   .study .fig img { display: block; width: 100%; height: auto; }
   .study h3 { font-size: 18px; font-weight: 650; line-height: 1.35; margin: 0 0 8px; }
@@ -71,6 +71,12 @@
   .card h3 a { color: var(--text); text-decoration: none; }
   .card .stretched::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
   .card .buttons, .card .credit a, .card .zoom { position: relative; z-index: 2; }
+  /* A research card shows its first paragraph; "Read more" below it opens the rest in place */
+  .card .more-toggle { position: relative; z-index: 2; display: block; margin: -2px 0 10px; padding: 0; border: 0; background: none;
+    font: inherit; font-size: 15px; color: var(--accent); cursor: pointer; }
+  .more-toggle[hidden] { display: none; }
+  .more-toggle:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .card:has(.more-toggle:hover) { border-color: transparent; box-shadow: none; }
   .card:hover { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
   .card:hover h3 a { color: var(--accent); }
   .card:has(.btn:hover, .credit a:hover, .zoom:hover) { border-color: var(--rule); box-shadow: none; }

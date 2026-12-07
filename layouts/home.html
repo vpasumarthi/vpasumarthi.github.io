@@ -53,7 +53,9 @@
     <div class="fig"><a class="zoom" href="{{ .image | relURL }}" title="Enlarge figure" data-title="{{ .question | plainify }}" data-credit="{{ .credit }}" data-link="{{ .url }}" data-link-label="Read the paper"><img src="{{ .image | relURL }}" alt="{{ .alt }}" loading="lazy"></a></div>
     <div>
       <h3><a class="stretched" href="{{ .url }}">{{ .question | markdownify }}</a></h3>
-      {{- if reflect.IsSlice .summary }}{{ range .summary }}<p>{{ . | markdownify }}</p>{{ end }}{{ else }}<p>{{ .summary | markdownify }}</p>{{ end }}
+      {{- if reflect.IsSlice .summary }}<p>{{ index .summary 0 | markdownify }}</p>
+      {{- if gt (len .summary) 1 }}<div class="more-body">{{ range after 1 .summary }}<p>{{ . | markdownify }}</p>{{ end }}</div><button class="more-toggle" type="button" aria-expanded="true" hidden>Show less</button>{{ end }}
+      {{- else }}<p>{{ .summary | markdownify }}</p>{{ end }}
       <p class="cite">{{ .cite | markdownify }}</p>
       {{- with .credit }}<p class="credit">{{ . | markdownify }}</p>{{ end }}
     </div>
@@ -157,6 +159,19 @@
     box.querySelector('.lb-close').addEventListener('click', function () { box.close(); });
     box.addEventListener('click', function (e) { if (e.target === box) box.close(); });
   })();
+  // A research card shows its first paragraph; "Read more" below it opens the rest in place.
+  // Without JavaScript the whole text stays visible.
+  document.querySelectorAll('.more-toggle').forEach(function (b) {
+    const body = b.previousElementSibling;
+    function set(open) {
+      body.hidden = !open;
+      b.setAttribute('aria-expanded', String(open));
+      b.textContent = open ? 'Show less' : 'Read more';
+    }
+    set(false);
+    b.hidden = false;
+    b.addEventListener('click', function () { set(body.hidden); });
+  });
 </script>
 </body>
 </html>
