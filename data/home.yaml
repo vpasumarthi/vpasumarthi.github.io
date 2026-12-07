@@ -100,7 +100,7 @@ software:
     - name: rag-knowledge
       url: https://github.com/vpasumarthi/rag-knowledge
       logo: /home/rag-knowledge.svg
-      summary: A local search system over about 700 research papers and my own manuscripts, with cross-encoder reranking. An MCP server lets Claude retrieve passages, with their source file and page, while I write.
+      summary: A local retrieval and grounding system for a heterogeneous scientific research corpus, including about 700 literature papers, with cross-encoder reranking. An MCP server makes it available to AI assistants such as Claude Code and Codex, and each retrieved passage keeps its source file and page or section.
     - name: PyCD
       url: https://github.com/vpasumarthi/PyCD
       summary: First-principles kinetic Monte Carlo framework for charge-carrier dynamics in crystalline materials.
