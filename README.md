@@ -8,14 +8,14 @@ Source for the personal academic/professional portfolio site of **Viswanath Pasu
 
 ## Prerequisites
 
-- **Hugo Extended** (the deploy pins `0.152.2`; any recent extended build works locally)
-- **Node.js 20** and **pnpm** — for the Tailwind CSS pipeline
+- **Hugo Extended 0.152.2** (matches CI)
+- **Node.js 20**, **pnpm 10.14.0**, and **Go** (module declares Go 1.19 minimum) for Tailwind and Hugo modules.
 
 ## Local development
 
 ```bash
 # install the Tailwind/JS toolchain
-pnpm install
+pnpm install --frozen-lockfile
 
 # run the dev server with live reload at http://localhost:1313
 hugo server
