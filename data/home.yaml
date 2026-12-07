@@ -64,7 +64,7 @@ research:
       cite: "*J. Mater. Chem. A* 2019 · cover feature"
       credit: Graphic reproduced from J. Mater. Chem. A 2019, 7, 3054 with permission from the Royal Society of Chemistry.
     - question: What limits long-range hole transport in BiVO<sub>4</sub>?
-      image: /home/bivo4-hole-pathways.jpg
+      image: /home/bivo4-hole-pathways.png
       alt: BiVO4 unit cell with three hole hops drawn as arrows, one circling a VO4 tetrahedron, one crossing to the neighboring tetrahedron, and one through a Bi bridge
       url: https://doi.org/10.1039/C7TA10170H
       summary:
