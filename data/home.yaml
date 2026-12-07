@@ -50,14 +50,14 @@ research:
       cite: "*J. Phys. Chem. C* 2025"
       credit: Figure 4 reprinted with permission from J. Phys. Chem. C 2025, 129, 3498. Copyright 2025 American Chemical Society.
     - question: Do different solvation models agree on CO reduction?
-      image: /home/double-layer.png
-      alt: CO adsorbed at the electrode and electrolyte interface, with a map of CO reduction versus hydrogen evolution selectivity
+      image: /home/solvation-models.png
+      alt: "CO on a copper surface drawn three ways, side by side: with explicit water molecules and cations, with a hybrid of layered charge regions, and with an implicit continuum solvent"
       url: https://doi.org/10.1021/acs.jpcc.3c02953
       summary:
         - Largely, yes. Working with Lawrence Livermore National Laboratory, we benchmarked explicit, implicit, and hybrid solvation models for CO reduction on Cu(100) using a unified SHE-referenced framework extending the computational hydrogen electrode to account for interfacial electric fields and solvation. Across all three solvation models, the predicted onset potentials for C<sub>1</sub> and C<sub>2</sub> product formation agreed with experiment. The calculated adsorption free energies of most intermediates along the C<sub>1</sub> and C<sub>2</sub> pathways showed little dependence on the solvation model.
         - The main exception was selectivity at large cathodic overpotentials. In this regime, the implicit model stabilized \*C and \*CO by at least 0.1 eV relative to the explicit model and gave a qualitatively different prediction for selectivity between C<sub>1+</sub> products and hydrogen evolution. Implicit solvation can therefore capture product onset potentials on Cu(100), but at large cathodic overpotentials we recommend explicit solvation to predict selectivity between CO reduction and hydrogen evolution.
       cite: "*J. Phys. Chem. C* 2023"
-      credit: Graphic reprinted with permission from J. Phys. Chem. C 2023, 127, 16850. Copyright 2023 American Chemical Society.
+      credit: Scheme 2 reprinted with permission from J. Phys. Chem. C 2023, 127, 16850. Copyright 2023 American Chemical Society.
     - question: How do W and Mo dopants change charge transport in BiVO<sub>4</sub>?
       image: /home/bivo4-doping.png
       alt: Electron hopping paths through W and Mo doped BiVO4, with site probabilities and an energy barrier
