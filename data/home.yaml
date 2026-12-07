@@ -97,6 +97,9 @@ software:
       url: https://github.com/vpasumarthi/atomix
       logo: /home/atomix.svg
       summary: An early-stage toolkit I am building for DFT workflows. It currently generates validated VASP input files and reads VASP calculations run in several segments.
+    - name: rag-knowledge
+      url: https://github.com/vpasumarthi/rag-knowledge
+      summary: A local search system over about 700 research papers and my own manuscripts, with cross-encoder reranking. An MCP server lets Claude retrieve passages, with their source file and page, while I write.
     - name: PyCD
       url: https://github.com/vpasumarthi/PyCD
       summary: First-principles kinetic Monte Carlo framework for charge-carrier dynamics in crystalline materials.
