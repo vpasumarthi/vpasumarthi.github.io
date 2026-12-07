@@ -64,14 +64,13 @@ research:
       cite: "*J. Mater. Chem. A* 2019 · cover feature"
       credit: Graphic reproduced from J. Mater. Chem. A 2019, 7, 3054 with permission from the Royal Society of Chemistry.
     - question: What limits long-range hole transport in BiVO<sub>4</sub>?
-      image: /home/bivo4-bimodal.png
-      alt: Monoclinic BiVO4 drawn as VO4 tetrahedra (green) connected through Bi atoms (purple), with two classes of oxygen atoms in red and blue
+      image: /home/bivo4-hole-pathways.jpg
+      alt: BiVO4 unit cell with three hole hops drawn as arrows, one circling a VO4 tetrahedron, one crossing to the neighboring tetrahedron, and one through a Bi bridge
       url: https://doi.org/10.1039/C7TA10170H
       summary:
         - "In bismuth vanadate (BiVO<sub>4</sub>), a photoanode material for solar water splitting, holes move by hopping between oxygen sites. First-principles calculations and kinetic Monte Carlo simulations revealed two kinds of motion. Fast hops, with barriers as low as 0.17 eV, mostly redistribute holes among nearby sites. Long-range transport depends on slower hops between VO<sub>4</sub> tetrahedra through O–Bi–O bridges, with barriers of about 0.37 eV or higher."
         - "The faster local hops therefore do not translate into equally fast transport through the crystal. The calculated hole mobility was only about ten times the electron mobility, despite the much lower barriers for the fastest hole hops. The result identifies a specific target for improving transport: the slower hops that connect neighboring tetrahedra."
       cite: "*J. Mater. Chem. A* 2018"
-      credit: Graphic reproduced from J. Mater. Chem. A 2018, 6, 3714 with permission from the Royal Society of Chemistry.
 
 software:
   featured:
