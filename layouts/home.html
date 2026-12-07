@@ -136,18 +136,28 @@
 </dialog>
 <script>
   // Clicking a figure opens it enlarged; the link still works for "open in new tab" and right-click.
+  // The enlarged view shows the card's image at once (already downloaded), then swaps in the
+  // large copy when it has loaded, so the previous figure never shows while the next one loads.
   (function () {
     const box = document.querySelector('.lightbox');
     const img = box.querySelector('img');
     const title = box.querySelector('.lb-title');
     const credit = box.querySelector('.lb-credit');
     const link = box.querySelector('.lb-link');
+    let wanted = '';
     document.querySelectorAll('a.zoom').forEach(function (a) {
       a.addEventListener('click', function (e) {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
         e.preventDefault();
         const inner = a.querySelector('img');
-        img.src = a.getAttribute('href');
+        const large = a.href;
+        wanted = large;
+        img.src = (inner && inner.complete && inner.currentSrc) || large;
+        if (img.src !== large) {
+          const pre = new Image();
+          pre.onload = function () { if (wanted === large) img.src = large; };
+          pre.src = large;
+        }
         img.alt = inner ? inner.alt : '';
         title.textContent = a.dataset.title || '';
         credit.textContent = a.dataset.credit || '';
