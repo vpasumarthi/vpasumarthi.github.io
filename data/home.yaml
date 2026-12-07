@@ -63,6 +63,13 @@ research:
       summary: Kinetic Monte Carlo simulations built on first-principles hopping rates show that, at the doping levels used in experiments, W and Mo leave electron transport largely unchanged. Their main effect is more electron carriers, and so higher conductivity.
       cite: "*J. Mater. Chem. A* 2019 · cover feature"
       credit: Graphic reproduced from J. Mater. Chem. A 2019, 7, 3054 with permission from the Royal Society of Chemistry.
+    - question: Why is hole transport in BiVO<sub>4</sub> slower than its fastest hops suggest?
+      image: /home/bivo4-bimodal.png
+      alt: Monoclinic BiVO4 drawn as VO4 tetrahedra (green) connected through Bi atoms (purple), with two classes of oxygen atoms in red and blue
+      url: https://doi.org/10.1039/C7TA10170H
+      summary: Holes in BiVO<sub>4</sub> make fast hops, with barriers of 0.17 and 0.25 eV, but these only move a hole around within a pair of VO<sub>4</sub> tetrahedra. To travel farther, a hole must take slower hops through Bi bridges, with barriers of 0.37 eV and higher, and these slower hops set the transport rate. In our kinetic Monte Carlo simulations, hole diffusivity was only about 10 times higher than electron diffusivity, even though the fastest hole hop is about 1,000 times faster than an electron hop. Taifeng Liu computed the hopping parameters with DFT+U, and I ran the simulations with PyCD.
+      cite: "*J. Mater. Chem. A* 2018"
+      credit: Graphic reproduced from J. Mater. Chem. A 2018, 6, 3714 with permission from the Royal Society of Chemistry.
 
 software:
   featured:
