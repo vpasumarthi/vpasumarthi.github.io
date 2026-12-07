@@ -1,0 +1,12 @@
+{{- /*
+Figure for project pages. Replaces Hugo's built-in figure shortcode so a page-bundle image is
+served as WebP copies at several widths (see _partials/responsive-image.html).
+Parameters used on this site: src, alt, caption, and optionally link and class.
+*/ -}}
+{{- $f := partial "responsive-image.html" (dict "src" (.Get "src") "page" .Page) -}}
+<figure{{ with .Get "class" }} class="{{ . }}"{{ end }}>
+  {{- with .Get "link" }}<a href="{{ . }}">{{ end -}}
+  <img src="{{ $f.src }}"{{ with $f.srcset }} srcset="{{ . }}" sizes="(max-width: 760px) calc(100vw - 96px), 720px"{{ end }}{{ with $f.width }} width="{{ . }}" height="{{ $f.height }}"{{ end }} alt="{{ .Get "alt" }}" loading="lazy" decoding="async">
+  {{- if .Get "link" }}</a>{{ end -}}
+  {{- with .Get "caption" }}<figcaption><p>{{ . | markdownify }}</p></figcaption>{{ end }}
+</figure>

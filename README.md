@@ -34,6 +34,7 @@ hugo --gc --minify
 - `config/_default/` — site config (`hugo.yaml`, `params.yaml`, `menus.yaml`, `languages.yaml`, `module.yaml`)
 - `static/` — uploads (e.g. `uploads/Resume.pdf`) and media assets
 - `assets/css/custom.css` — site-specific style overrides
+- `assets/home/` — high-resolution originals of homepage figures. `layouts/_partials/responsive-image.html` serves them, and project-page figures in page bundles, as WebP copies at several widths (480 to 2400 px); the enlarged view loads the largest. Keep originals at least 2400 px wide where a source allows.
 
 > Career facts (bio, dates, roles, publications, awards) are kept in sync with the canonical CV in the separate `my-cv` repo (`profile.md`). Do not fabricate facts here — pull from that source. See `ROADMAP.md` for the product view and task inventory.
 

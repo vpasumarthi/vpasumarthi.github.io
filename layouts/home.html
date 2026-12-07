@@ -50,7 +50,8 @@
   <h2 id="research">Research</h2>
   {{- range $d.research.items }}
   <article class="study card">
-    <div class="fig"><a class="zoom" href="{{ .image | relURL }}" title="Enlarge figure" data-title="{{ .question | plainify }}" data-credit="{{ .credit }}" data-link="{{ .url }}" data-link-label="Read the paper"><img src="{{ .image | relURL }}" alt="{{ .alt }}" loading="lazy"></a></div>
+    {{- $f := partial "responsive-image.html" (dict "src" .image) }}
+    <div class="fig"><a class="zoom" href="{{ $f.zoom }}" title="Enlarge figure" data-title="{{ .question | plainify }}" data-credit="{{ .credit }}" data-link="{{ .url }}" data-link-label="Read the paper"><img src="{{ $f.src }}"{{ with $f.srcset }} srcset="{{ . }}" sizes="(max-width: 720px) calc(100vw - 80px), 278px"{{ end }}{{ with $f.width }} width="{{ . }}" height="{{ $f.height }}"{{ end }} alt="{{ .alt }}" loading="lazy" decoding="async"></a></div>
     <div>
       <h3><a class="stretched" href="{{ .url }}">{{ .question | markdownify }}</a></h3>
       {{- if reflect.IsSlice .summary }}<p>{{ index .summary 0 | markdownify }}</p>
@@ -69,10 +70,10 @@
     <div class="fig">
       {{- if gt (len .images) 1 }}
       <div class="pair">
-        {{- range .images }}<a class="zoom" href="{{ .src | relURL }}" title="Enlarge figure" data-title="{{ $p.name }}: {{ .alt }}" data-credit="{{ with .credit }}{{ . }}{{ end }}" data-link="{{ $p.url | relURL }}" data-link-label="Open {{ $p.name }}"><img src="{{ .src | relURL }}" alt="{{ .alt }}" loading="lazy"></a>{{ end }}
+        {{- range .images }}{{ $f := partial "responsive-image.html" (dict "src" .src) }}<a class="zoom" href="{{ $f.zoom }}" title="Enlarge figure" data-title="{{ $p.name }}: {{ .alt }}" data-credit="{{ with .credit }}{{ . }}{{ end }}" data-link="{{ $p.url | relURL }}" data-link-label="Open {{ $p.name }}"><img src="{{ $f.src }}"{{ with $f.srcset }} srcset="{{ . }}" sizes="(max-width: 720px) calc(100vw - 100px), 382px"{{ end }}{{ with $f.width }} width="{{ . }}" height="{{ $f.height }}"{{ end }} alt="{{ .alt }}" loading="lazy" decoding="async"></a>{{ end }}
       </div>
       {{- else }}
-      {{- range .images }}<a class="zoom" href="{{ .src | relURL }}" title="Enlarge figure" data-title="{{ $p.name }}: {{ .alt }}" data-credit="{{ with .credit }}{{ . }}{{ end }}" data-link="{{ $p.url | relURL }}" data-link-label="Open {{ $p.name }}"><img src="{{ .src | relURL }}" alt="{{ .alt }}" loading="lazy"></a>{{ end }}
+      {{- range .images }}{{ $f := partial "responsive-image.html" (dict "src" .src) }}<a class="zoom" href="{{ $f.zoom }}" title="Enlarge figure" data-title="{{ $p.name }}: {{ .alt }}" data-credit="{{ with .credit }}{{ . }}{{ end }}" data-link="{{ $p.url | relURL }}" data-link-label="Open {{ $p.name }}"><img src="{{ $f.src }}"{{ with $f.srcset }} srcset="{{ . }}" sizes="(max-width: 720px) calc(100vw - 100px), 780px"{{ end }}{{ with $f.width }} width="{{ . }}" height="{{ $f.height }}"{{ end }} alt="{{ .alt }}" loading="lazy" decoding="async"></a>{{ end }}
       {{- end }}
     </div>
     <div class="body">

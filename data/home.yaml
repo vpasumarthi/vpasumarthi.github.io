@@ -1,5 +1,7 @@
 # Content of the homepage (layouts/home.html). Edit this file to change the page.
-# Images live in static/home/.
+# Figures (PNG or JPEG) live in assets/home/ as high-resolution originals; the site serves
+# WebP copies sized for each screen and the largest copy in the enlarged view.
+# Logos and SVGs live in static/home/ and are served as they are.
 # A research summary may be one paragraph, or a list of paragraphs.
 
 name: Viswanath Pasumarthi

@@ -1,0 +1,41 @@
+{{- /*
+Responsive image: one high-resolution original, served as WebP copies at several widths.
+
+Call: {{ $f := partial "responsive-image.html" (dict "src" "/home/x.png" "page" .) }}
+  src   site path of the image. A PNG or JPEG under assets/ (assets/home/x.png for /home/x.png),
+        or a page-bundle resource when page is given, is resized. Anything else (SVG, files in
+        static/) is passed through unchanged.
+  page  optional page whose bundle holds the image.
+
+Returns a dict:
+  src     a mid-size copy, for browsers that ignore srcset
+  srcset  the copies with their widths ("" when the image was not resized)
+  width, height  the original's proportions, so the page does not jump while images load
+  zoom    the largest copy, for the enlarged view
+*/ -}}
+{{- $src := .src -}}
+{{- $r := "" -}}
+{{- with .page }}{{ $r = .Resources.Get $src }}{{ end -}}
+{{- if not $r }}{{ $r = resources.Get (strings.TrimPrefix "/" $src) }}{{ end -}}
+{{- $plain := cond (hasPrefix $src "/") ($src | relURL) $src -}}
+{{- with $r }}{{ $plain = .RelPermalink }}{{ end -}}
+{{- $out := dict "src" $plain "srcset" "" "width" "" "height" "" "zoom" $plain -}}
+{{- if and $r (in (slice "png" "jpeg") $r.MediaType.SubType) -}}
+  {{- $widths := slice 480 800 1200 1600 2400 -}}
+  {{- $copies := slice -}}
+  {{- range $widths -}}
+    {{- if lt . $r.Width -}}
+      {{- $copies = $copies | append ($r.Resize (printf "%dx webp q85 Lanczos drawing" .)) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if lt $r.Width 2400 -}}
+    {{- $copies = $copies | append ($r.Resize (printf "%dx webp q90 Lanczos drawing" $r.Width)) -}}
+  {{- end -}}
+  {{- $set := slice -}}
+  {{- range $copies }}{{ $set = $set | append (printf "%s %dw" .RelPermalink .Width) }}{{ end -}}
+  {{- $mid := index $copies 0 -}}
+  {{- range $copies }}{{ if le .Width 1200 }}{{ $mid = . }}{{ end }}{{ end -}}
+  {{- $big := index $copies (sub (len $copies) 1) -}}
+  {{- $out = dict "src" $mid.RelPermalink "srcset" (delimit $set ", ") "width" $r.Width "height" $r.Height "zoom" $big.RelPermalink -}}
+{{- end -}}
+{{- return $out -}}
