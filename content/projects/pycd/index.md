@@ -13,7 +13,7 @@ PyCD (Python-based Charge Dynamics) is an open-source, object-oriented Python fr
 
 The framework supports three-dimensional periodic crystals, slabs with two-dimensional periodicity, and finite particles. Dopants can be distributed randomly, arranged in concentration gradients, or placed at specified lattice sites. This makes it possible to compare material geometries and doping strategies before selecting candidates for experimental testing.
 
-PyCD adapts Ewald summation to the fixed lattice by precomputing geometry-dependent interaction terms and reusing them as site occupancies change. It uses Ewald-based treatments for periodic bulk and slab systems and a nonperiodic electrostatic treatment for finite particles.
+PyCD adapts Ewald summation to the fixed lattice by precomputing geometry-dependent interaction terms and reusing them as site occupancies change.
 
 ## Research applications
 
