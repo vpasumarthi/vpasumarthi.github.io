@@ -103,7 +103,7 @@ software:
     - name: Catalysis-Hub dataset
       url: https://www.catalysis-hub.org/publications/PasumarthiFacetDependence2023
       logo: /home/catalysis-hub.png
-      summary: 1,296 public reaction energies from a high-throughput DFT screening pipeline, with Python tutorials.
+      summary: 1,296 public reaction energies from a high-throughput DFT screening pipeline, with a Python tutorial for analysis.
 
 publications:
   scholar: https://scholar.google.com/citations?user=-dJHTLsAAAAJ
