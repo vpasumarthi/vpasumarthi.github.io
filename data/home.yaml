@@ -77,6 +77,17 @@ software:
           url: https://github.com/vpasumarthi/catenergy
         - label: Tutorial
           url: https://github.com/vpasumarthi/catenergy/tree/master/tutorials/mkm_input_files_generation
+    - name: PyCD
+      url: https://github.com/vpasumarthi/PyCD
+      images:
+        - src: /home/pycd.png
+          alt: "PyCD structure: data files, the workflow from system setup to mean squared displacement, and the simulation engine (lattice, neighbors, electrostatics, kinetic Monte Carlo, analysis)"
+      summary: Lattice kinetic Monte Carlo software that connects first-principles polaron-hopping parameters to interacting charge-carrier dynamics in crystalline materials. Its simulations of BiVO<sub>4</sub> photoanodes showed which slower hops limit long-range hole transport, and why W/Mo doping raises conductivity. I wrote it during my PhD at the University at Buffalo, with tests and documentation.
+      buttons:
+        - label: GitHub
+          url: https://github.com/vpasumarthi/PyCD
+        - label: Documentation
+          url: https://pycd.readthedocs.io/en/latest/
     - name: AIMD tutorial
       url: https://vpasumarthi.github.io/aimd-tutorial/
       images:
@@ -101,9 +112,6 @@ software:
       url: https://github.com/vpasumarthi/rag-knowledge
       logo: /home/rag-knowledge.svg
       summary: A local retrieval and grounding system for a heterogeneous scientific research corpus, including about 700 literature papers, with cross-encoder reranking. An MCP server makes it available to AI assistants such as Claude Code and Codex, and each retrieved passage keeps its source file and page or section.
-    - name: PyCD
-      url: https://github.com/vpasumarthi/PyCD
-      summary: First-principles kinetic Monte Carlo framework for charge-carrier dynamics in crystalline materials.
     - name: Catalysis-Hub dataset
       url: https://www.catalysis-hub.org/publications/PasumarthiFacetDependence2023
       logo: /home/catalysis-hub.png
