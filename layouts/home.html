@@ -88,7 +88,7 @@
   <div class="tools">
     {{- range $d.software.more }}
     <div class="tool card">
-      <h3><a class="stretched" href="{{ .url }}">{{ .name }}</a></h3>
+      <h3>{{ with .logo }}<img src="{{ . | relURL }}" alt="" width="32" height="32">{{ end }}<a class="stretched" href="{{ .url }}">{{ .name }}</a></h3>
       <p>{{ .summary | markdownify }}</p>
     </div>
     {{- end }}

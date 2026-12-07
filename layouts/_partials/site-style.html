@@ -16,6 +16,7 @@
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  sub, sup { line-height: 0; }
   body { margin: 0; background: var(--page); color: var(--text); font-family: var(--sans); font-size: 16.5px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
   a { color: var(--accent); text-decoration: none; }
   a:hover { text-decoration: underline; text-underline-offset: 3px; }
@@ -113,9 +114,10 @@
   .btn { transition: color .15s, background .15s, border-color .15s; }
   .btn:hover { text-decoration: none; border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
 
-  .tools { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
   .tool { border: 1px solid var(--rule); border-radius: 12px; padding: 18px 20px; transition: border-color .15s, box-shadow .15s; }
-  .tool h3 { font-size: 17px; font-weight: 650; margin: 0 0 6px; }
+  .tool h3 { font-size: 17px; font-weight: 650; margin: 0 0 6px; display: flex; align-items: center; gap: 10px; }
+  .tool h3 img { width: 32px; height: 32px; flex: none; border-radius: 6px; }
   .tool h3 a { color: var(--text); }
   
   .tool p { margin: 0; font-size: 15.5px; }
