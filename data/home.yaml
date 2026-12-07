@@ -78,7 +78,7 @@ software:
         - label: Tutorial
           url: https://github.com/vpasumarthi/catenergy/tree/master/tutorials/mkm_input_files_generation
     - name: PyCD
-      url: https://github.com/vpasumarthi/PyCD
+      url: /projects/pycd/
       images:
         - src: /home/pycd.png
           alt: "PyCD structure: data files, the workflow from system setup to mean squared displacement, and the simulation engine (lattice, neighbors, electrostatics, kinetic Monte Carlo, analysis)"
