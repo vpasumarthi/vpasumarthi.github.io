@@ -53,7 +53,7 @@
     <div class="fig"><a class="zoom" href="{{ .image | relURL }}" title="Enlarge figure" data-title="{{ .question | plainify }}" data-credit="{{ .credit }}" data-link="{{ .url }}" data-link-label="Read the paper"><img src="{{ .image | relURL }}" alt="{{ .alt }}" loading="lazy"></a></div>
     <div>
       <h3><a class="stretched" href="{{ .url }}">{{ .question | markdownify }}</a></h3>
-      <p>{{ .summary | markdownify }}</p>
+      {{- if reflect.IsSlice .summary }}{{ range .summary }}<p>{{ . | markdownify }}</p>{{ end }}{{ else }}<p>{{ .summary | markdownify }}</p>{{ end }}
       <p class="cite">{{ .cite | markdownify }}</p>
       {{- with .credit }}<p class="credit">{{ . | markdownify }}</p>{{ end }}
     </div>

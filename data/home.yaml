@@ -1,5 +1,6 @@
 # Content of the homepage (layouts/home.html). Edit this file to change the page.
 # Images live in static/home/.
+# A research summary may be one paragraph, or a list of paragraphs.
 
 name: Viswanath Pasumarthi
 description: Computational scientist working on catalysis, electrochemistry and materials, with density functional theory, ab initio molecular dynamics and open source Python software.
@@ -41,14 +42,18 @@ research:
       image: /home/cu-facets.png
       alt: Polycrystalline copper and a multifaceted copper nanoparticle, with C2+ selectivity versus applied potential
       url: https://doi.org/10.1021/acs.jpcc.4c07279
-      summary: Potential-dependent DFT and microkinetic modeling across five copper facets show that Cu(111) is highly active but favors single-carbon products, while (100), (310) and (511) favor C<sub>2+</sub> products. Cu(211) is active without C<sub>2+</sub> selectivity. The predictions agree with experimental data.
+      summary:
+        - Of the five Cu facets we studied, our simulations identified Cu(100), Cu(310), and Cu(511) as the most selective toward multicarbon (C<sub>2+</sub>) products. Cu(111) favored single-carbon (C<sub>1</sub>) products, while Cu(211) was active for CO reduction but showed low C<sub>2+</sub> selectivity.
+        - We coupled potential-dependent DFT energetics with site-resolved microkinetics to connect the local structure of Cu active sites to CO reduction activity and product selectivity. This site-level description provides a basis for extending the model to roughened electrodes and faceted nanoparticles using their active-site distributions.
       cite: "*J. Phys. Chem. C* 2025"
       credit: Graphic reprinted with permission from J. Phys. Chem. C 2025, 129, 3498. Copyright 2025 American Chemical Society.
     - question: Do different solvation models agree on CO reduction?
       image: /home/double-layer.png
       alt: CO adsorbed at the electrode and electrolyte interface, with a map of CO reduction versus hydrogen evolution selectivity
       url: https://doi.org/10.1021/acs.jpcc.3c02953
-      summary: A framework that adds applied potential and the electrical double layer to CO reduction energetics, used to compare fully explicit, implicit and hybrid solvation models on one electrode scale. The models agree well for the intermediates that lead to C<sub>1</sub> and C<sub>2</sub> products. A collaboration with Lawrence Livermore National Laboratory.
+      summary:
+        - Largely, yes. Working with Lawrence Livermore National Laboratory, we benchmarked explicit, implicit, and hybrid solvation models for CO reduction on Cu(100) using a unified SHE-referenced framework extending the computational hydrogen electrode to account for interfacial electric fields and solvation. Across all three solvation models, the predicted onset potentials for C<sub>1</sub> and C<sub>2</sub> product formation agreed with experiment. The calculated adsorption free energies of most intermediates along the C<sub>1</sub> and C<sub>2</sub> pathways showed little dependence on the solvation model.
+        - The main exception was selectivity at large cathodic overpotentials. In this regime, the implicit model stabilized \*C and \*CO by at least 0.1 eV relative to the explicit model and gave a qualitatively different prediction for selectivity between C<sub>1+</sub> products and hydrogen evolution. Implicit solvation can therefore capture product onset potentials on Cu(100), but at large cathodic overpotentials we recommend explicit solvation to predict selectivity between CO reduction and hydrogen evolution.
       cite: "*J. Phys. Chem. C* 2023"
       credit: Graphic reprinted with permission from J. Phys. Chem. C 2023, 127, 16850. Copyright 2023 American Chemical Society.
     - question: How do W and Mo dopants change charge transport in BiVO<sub>4</sub>?
