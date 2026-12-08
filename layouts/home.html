@@ -53,7 +53,8 @@
     {{- $f := partial "responsive-image.html" (dict "src" .image) }}
     <div class="fig"><a class="zoom" href="{{ $f.zoom }}" title="Enlarge figure" data-title="{{ .question | plainify }}" data-credit="{{ .credit }}" data-link="{{ .url }}" data-link-label="Read the paper"><img src="{{ $f.src }}"{{ with $f.srcset }} srcset="{{ . }}" sizes="(max-width: 720px) calc(100vw - 80px), 278px"{{ end }}{{ with $f.width }} width="{{ . }}" height="{{ $f.height }}"{{ end }} alt="{{ .alt }}" loading="lazy" decoding="async"></a></div>
     <div>
-      <h3><a class="stretched" href="{{ .url }}">{{ .question | markdownify }}</a></h3>
+      {{- $q := .question | markdownify }}
+      <h3>{{ with .url }}<a class="stretched" href="{{ . }}">{{ $q }}</a>{{ else }}{{ $q }}{{ end }}</h3>
       {{- if reflect.IsSlice .summary }}<p>{{ index .summary 0 | markdownify }}</p>
       {{- if gt (len .summary) 1 }}<div class="more-body">{{ range after 1 .summary }}<p>{{ . | markdownify }}</p>{{ end }}</div><button class="more-toggle" type="button" aria-expanded="true" hidden>Show less</button>{{ end }}
       {{- else }}<p>{{ .summary | markdownify }}</p>{{ end }}
@@ -162,7 +163,8 @@
         title.textContent = a.dataset.title || '';
         credit.textContent = a.dataset.credit || '';
         credit.hidden = !a.dataset.credit;
-        link.href = a.dataset.link;
+        link.href = a.dataset.link || '';
+        link.hidden = !a.dataset.link;
         link.textContent = a.dataset.linkLabel;
         box.showModal();
       });

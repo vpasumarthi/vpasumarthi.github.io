@@ -40,6 +40,13 @@ recent: []
 
 research:
   items:
+    - question: How does water change C–H activation of light alkanes on platinum?
+      image: /home/pt-water-dehydrogenation.png
+      alt: "Propane on a platinum surface drawn two ways: on the left a single fixed geometry with no solvent, as in static NEB and transition state theory; on the right an ensemble of propane configurations among water molecules, as sampled by ab initio molecular dynamics, with an inset showing the static barrier slightly above the dynamics barrier"
+      summary:
+        - "Dehydrogenating light alkanes such as propane in water at low temperature on platinum could offer an alternative to energy-intensive steam cracking, but how C–H bonds break at the platinum–water interface is poorly understood. We used <i>ab initio</i> molecular dynamics with explicit water to follow C–H activation of propane and methane on flat Pt(111) and stepped Pt(211). The C–H bond breaks in one concerted, surface-mediated step: the departing hydrogen stays neutral while platinum smoothly exchanges C–H bonding for Pt–H and Pt–C bonding. Because little charge separates, water changes each barrier only slightly. Even so, it lowers the barrier for breaking a terminal C–H bond of propane and raises it for the internal one, narrowing the preference between the two."
+        - "Water also shapes the transition state. In vacuum, the transition state for breaking a terminal C–H bond splits between two arrangements; in water, one dominates. Compared on the same footing, static nudged elastic band calculations with transition state theory reproduce the dynamics barriers with a small, consistent overestimate that comes from configurational entropy at the transition state. The stepped Pt(211) surface lowers the first barrier relative to Pt(111), as d-band theory predicts. Properly corrected static DFT is therefore adequate for estimating barriers on platinum, while molecular dynamics resolves the mechanism."
+      cite: "In preparation for *ACS Catalysis*"
     - question: Which copper facets turn CO into multi-carbon products?
       image: /home/cu-facets.png
       alt: Copper nanoparticle with its five facets marked, each linked to a plot of simulated product selectivity versus potential; (100) and (310) make mostly ethylene, (111) and (211) mostly methane

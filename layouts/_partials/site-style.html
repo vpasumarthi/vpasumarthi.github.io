@@ -78,8 +78,8 @@
   .more-toggle[hidden] { display: none; }
   .more-toggle:hover { text-decoration: underline; text-underline-offset: 3px; }
   .card:has(.more-toggle:hover) { border-color: transparent; box-shadow: none; }
-  .card:hover { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
-  .card:hover h3 a { color: var(--accent); }
+  .card:has(.stretched):hover { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .card:has(.stretched):hover h3 a { color: var(--accent); }
   .card:has(.btn:hover, .credit a:hover, .zoom:hover) { border-color: var(--rule); box-shadow: none; }
   .study.card:has(.btn:hover, .credit a:hover, .zoom:hover) { border-color: transparent; }
   .card:has(.btn:hover, .credit a:hover, .zoom:hover) h3 a { color: var(--text); }
