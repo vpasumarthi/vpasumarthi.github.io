@@ -106,7 +106,8 @@
   .project .fig img { display: block; width: 100%; height: auto; }
   .project .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: center; }
   .project .body { padding: 20px 24px 22px; }
-  .project h3 { font-size: 19px; font-weight: 650; margin: 0 0 8px; }
+  .project h3 { font-size: 19px; font-weight: 650; margin: 0 0 8px; display: flex; align-items: center; gap: 10px; }
+  .project h3 img { width: 32px; height: 32px; flex: none; }
   .project h3 a { color: var(--text); }
   .project .body > p { margin: 0 0 12px; }
   .buttons { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -138,6 +139,7 @@
   /* Project and other content pages */
   .page { max-width: 760px; }
   .page-head.band { padding: 32px 0 34px; margin-bottom: 32px; }
+  .page-head .logo { display: block; width: 280px; max-width: 100%; height: auto; margin: 14px 0 4px; }
   .back { font-size: 14px; color: var(--muted); display: inline-block; margin-bottom: 14px; }
   .back:hover { color: var(--accent); text-decoration: none; }
   .page h1 { font-family: var(--serif); font-size: 36px; font-weight: 600; line-height: 1.2; margin: 0; letter-spacing: -0.01em; }

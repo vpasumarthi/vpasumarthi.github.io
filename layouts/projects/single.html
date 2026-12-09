@@ -1,6 +1,6 @@
 {{- /*
   Project pages (each content/projects/NAME/index.md), styled to match the homepage.
-  Front matter used: title; summary goes only into the page description for search engines. The page body is ordinary Markdown with shortcodes.
+  Front matter used: title; logo (optional image shown above the title); summary goes only into the page description for search engines. The page body is ordinary Markdown with shortcodes.
 */ -}}
 {{- $d := site.Data.home -}}
 <!DOCTYPE html>
@@ -26,6 +26,9 @@
 <main class="page">
   <div class="page-head band">
     <a class="back" href="{{ "/" | relURL }}#software">← All software</a>
+    {{- with .Params.logo }}
+    <img class="logo" src="{{ . | relURL }}" alt="" width="494" height="156">
+    {{- end }}
     <h1>{{ .Title }}</h1>
   </div>
   <article class="prose">

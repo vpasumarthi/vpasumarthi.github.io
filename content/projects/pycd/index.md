@@ -1,6 +1,7 @@
 ---
 title: 'PyCD: Python-based Charge Dynamics'
 summary: 'Open-source lattice kinetic Monte Carlo software that connects first-principles polaron-hopping parameters to interacting charge-carrier dynamics in crystalline materials.'
+logo: /home/pycd-logo.svg
 authors: [admin]
 hide_date: true
 reading_time: false
