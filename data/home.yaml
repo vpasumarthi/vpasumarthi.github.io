@@ -93,6 +93,7 @@ software:
   featured:
     - name: CatEnergy
       url: /projects/catenergy/
+      logo: /home/catenergy-icon.svg
       images:
         - src: /home/catenergy.png
           alt: "CatEnergy workflow: inputs, the three CatEnergy blocks, CatMAP and outputs"
