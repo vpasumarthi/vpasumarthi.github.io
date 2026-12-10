@@ -91,18 +91,6 @@ research:
 
 software:
   featured:
-    - name: CatEnergy
-      url: /projects/catenergy/
-      logo: /home/catenergy-icon.svg
-      images:
-        - src: /home/catenergy.png
-          alt: "CatEnergy workflow: inputs, the three CatEnergy blocks, CatMAP and outputs"
-      summary: Turns DFT energies for a catalytic reaction network into free energies at a chosen temperature, pH and electrode potential, and writes them as input files for CatMAP microkinetic models. I wrote it at the SUNCAT Center, and it now runs as a standalone package.
-      buttons:
-        - label: GitHub
-          url: https://github.com/vpasumarthi/catenergy
-        - label: Tutorial
-          url: https://github.com/vpasumarthi/catenergy/tree/master/tutorials/mkm_input_files_generation
     - name: PyCD
       url: /projects/pycd/
       logo: /home/pycd.svg
@@ -115,6 +103,18 @@ software:
           url: https://github.com/vpasumarthi/PyCD
         - label: Documentation
           url: https://pycd.readthedocs.io/en/latest/
+    - name: CatEnergy
+      url: /projects/catenergy/
+      logo: /home/catenergy-icon.svg
+      images:
+        - src: /home/catenergy.png
+          alt: "CatEnergy workflow: inputs, the three CatEnergy blocks, CatMAP and outputs"
+      summary: Turns DFT energies for a catalytic reaction network into free energies at a chosen temperature, pH and electrode potential, and writes them as input files for CatMAP microkinetic models. I wrote it at the SUNCAT Center, and it now runs as a standalone package.
+      buttons:
+        - label: GitHub
+          url: https://github.com/vpasumarthi/catenergy
+        - label: Tutorial
+          url: https://github.com/vpasumarthi/catenergy/tree/master/tutorials/mkm_input_files_generation
     - name: AIMD tutorial
       url: https://vpasumarthi.github.io/aimd-tutorial/
       images:
