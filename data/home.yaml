@@ -108,7 +108,7 @@ software:
       logo: /home/pycd.svg
       images:
         - src: /home/pycd.png
-          alt: "PyCD structure: data files, the workflow from system setup to mean squared displacement, and the simulation engine (lattice, neighbors, electrostatics, kinetic Monte Carlo, analysis)"
+          alt: "PyCD workflow: set up, pre-production, the KMC engine event loop and analysis"
       summary: Lattice kinetic Monte Carlo software that connects first-principles polaron-hopping parameters to interacting charge-carrier dynamics in crystalline materials. Its simulations of BiVO<sub>4</sub> photoanodes showed which slower hops limit long-range hole transport, and why W/Mo doping raises conductivity. I wrote it during my PhD at the University at Buffalo, with tests and documentation.
       buttons:
         - label: GitHub
