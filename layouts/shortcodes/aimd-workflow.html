@@ -1,0 +1,9 @@
+{{- $wide := .Page.Resources.GetMatch "visuals/workflow.svg" -}}
+{{- $mobile := .Page.Resources.GetMatch "visuals/workflow-mobile.svg" -}}
+<figure>
+  <picture>
+    <source media="(max-width: 640px)" srcset="{{ $mobile.RelPermalink }}">
+    <img src="{{ $wide.RelPermalink }}" alt="{{ .Get "alt" }}" loading="lazy" style="width:100%;height:auto;background:white;">
+  </picture>
+  <figcaption>{{ .Get "caption" | markdownify }}</figcaption>
+</figure>
